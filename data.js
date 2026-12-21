@@ -11,7 +11,6 @@ const MILESTONES = [
    "events/01.Our%20Academic%20Interior/2.jpg",
    "events/01.Our%20Academic%20Interior/3.jpg",
    "events/01.Our%20Academic%20Interior/4.jpeg",
-   "events/01.Our%20Academic%20Interior/4.mp4",
    "events/01.Our%20Academic%20Interior/5.jpeg",
    "events/01.Our%20Academic%20Interior/6.jpeg",
    "events/01.Our%20Academic%20Interior/7.jpeg",

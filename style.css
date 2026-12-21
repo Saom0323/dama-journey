@@ -501,3 +501,6 @@ body.gl3d[data-view=scene] #scene::before{content:"";position:absolute;inset:0;b
 .slide .card img{max-width:none!important;max-height:none!important;image-rendering:auto;image-orientation:from-image}
 .slide .card video{max-width:min(96vw,3400px);max-height:calc(100dvh - var(--pt) - var(--pb) - 24px)}
 @media(min-width:2200px){.slide .card{border-width:10px;border-radius:24px}}
+
+.fin-card .thanks{max-width:44ch;margin:.4em auto;line-height:1.6;font-size:clamp(15px,1.5vw,24px)}
+.fin-card .thanks-bn{margin:.2em 0 1em;font-weight:700;color:#ffd98a;font-size:clamp(15px,1.5vw,24px)}

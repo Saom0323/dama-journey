@@ -372,7 +372,7 @@ const go=d=>{ initAudio(); const n=Math.max(0,Math.min(N-1,(cur<0?0:cur)+d)); pl
 const ICON={play:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z"/></svg>',snd:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',mute:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'};
 function setPaused(v){ paused=v; body.classList.toggle('paused',v); $('#bPause').innerHTML=v?ICON.play:ICON.pause; syncVoice(); }
 function setMuted(v){ muted=v; $('#bSound').innerHTML=v?ICON.mute:ICON.snd; applyMusicVol(); if(curVideo) curVideo.muted=v; if(voice) voice.el.muted=v; }   /* one button mutes music + voiceover + event video + sound effects */
-$('#btnStart').onclick=()=>{ initAudio(); setPaused(false); play(0); };
+$('#btnStart').onclick=()=>{ initAudio(); setPaused(false); setTimeout(()=>play(0),30); };
 $('#bPause').onclick=()=>setPaused(!paused);
 $('#bNext').onclick=()=>go(1); $('#bPrev').onclick=()=>go(-1);
 $('#bMap').onclick=showMap; $('#bSound').onclick=()=>{ initAudio(); setMuted(!muted); };
@@ -395,7 +395,7 @@ let ac, master, fileAudio, synthOn=false;
 /* auto-ducking: duck = 1 (normal music) ... DUCK_LEVEL (quiet while a voiceover or video plays) */
 let duck=1, duckTimer=null, duckTarget=1;
 function applyMusicVol(){
-  if(master) master.gain.setTargetAtTime(muted?0:.5*duck, ac.currentTime, .05);
+  if(master&&ac) master.gain.setTargetAtTime(muted?0:.5*duck, ac.currentTime, .05);
   if(fileAudio) fileAudio.volume=muted?0:BG_VOLUME*duck;
 }
 function setDuck(target, ms=DUCK_MS){
@@ -410,14 +410,43 @@ function setDuck(target, ms=DUCK_MS){
 }
 // Hijaz maqam on D (the classic "Arabic/Islamic" colour): D Eb F# G A Bb C D
 const HZ=[293.66,311.13,369.99,392,440,466.16,523.25,587.33,622.25,739.99];
-function initAudio(){
-  if(ac){ if(ac.state==='suspended') ac.resume(); return; }
-  try{ ac=new (window.AudioContext||window.webkitAudioContext)(); master=ac.createGain(); master.gain.value=muted?0:.5*duck; master.connect(ac.destination); }catch(e){ return; }
-  // 1) If you drop a nasheed / ambient track at assets/audio/bg.mp3 it is used automatically
-  const fa=fileAudio=new Audio('assets/audio/bg.mp3'); fa.loop=true; fa.volume=muted?0:BG_VOLUME*duck;
-  fa.onerror=startSynth;
-  fa.play().catch(()=>{ if(fa.error) startSynth(); });
+/* background music = 2 nasheeds played one after the other, looping:
+   assets/audio/nasheed1.mp3  ("The Beauty of Existence")  then  assets/audio/nasheed2.mp3  ("My Hope (Allah)")
+   (.m4a / .ogg / .wav also work). A missing file is skipped. No synth sound any more. */
+const NASHEEDS=['nasheed1','nasheed2'], AUDIO_EXT=['mp3','mpeg','m4a','ogg','wav'];
+let nIdx=0, nExt=0, nTried=0;
+function loadNasheed(){
+  const fa=fileAudio;
+  fa.src=`assets/audio/${NASHEEDS[nIdx]}.${AUDIO_EXT[nExt]}`; fa.volume=muted?0:BG_VOLUME*duck;
+  const p=fa.play(); if(p&&p.catch) p.catch(()=>{});          /* if the browser blocks it, the first click/key anywhere retries (see below) */
 }
+function nextNasheed(failed){
+  if(failed){ nTried++; if(nTried>=NASHEEDS.length*AUDIO_EXT.length) return; if(++nExt>=AUDIO_EXT.length){ nExt=0; nIdx=(nIdx+1)%NASHEEDS.length; } }
+  else { nIdx=(nIdx+1)%NASHEEDS.length; nExt=0; nTried=0; }
+  loadNasheed();
+}
+let audioStarted=false;
+function makeNasheedPlayer(){
+  if(fileAudio) return;
+  fileAudio=new Audio(); fileAudio.preload='auto';
+  fileAudio.addEventListener('ended',()=>nextNasheed(false));      /* 1st nasheed -> 2nd -> back to 1st ... keeps going to the very end */
+  fileAudio.addEventListener('error',()=>nextNasheed(true));       /* missing file / other extension -> try the next one */
+  fileAudio.src=`assets/audio/${NASHEEDS[nIdx]}.${AUDIO_EXT[nExt]}`; fileAudio.volume=muted?0:BG_VOLUME*duck;
+  fileAudio.load();                                                /* buffer the 1st nasheed NOW (page load) so it starts instantly on click */
+}
+makeNasheedPlayer();
+function initAudio(){
+  if(!audioStarted){
+    audioStarted=true;
+    const p=fileAudio.play(); if(p&&p.catch) p.catch(()=>{});      /* first thing on the click: start the music */
+    setTimeout(()=>{ try{ ac=new (window.AudioContext||window.webkitAudioContext)(); master=ac.createGain(); master.gain.value=muted?0:.5*duck; master.connect(ac.destination); }catch(e){ ac=null; } },0);
+    return;
+  }
+  if(ac&&ac.state==='suspended') ac.resume();
+  if(fileAudio.paused&&fileAudio.src&&!fileAudio.error&&!muted) fileAudio.play().catch(()=>{});
+}
+/* safety net: if the browser blocked autoplay, the very next click / key / touch starts the music */
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{ if(audioStarted&&fileAudio&&fileAudio.paused&&fileAudio.src&&!fileAudio.error&&!muted) fileAudio.play().catch(()=>{}); },{passive:true}));
 // 2) otherwise: soft synthesised Islamic ambience (warm pad + gentle ney-like Hijaz phrases, with reverb) — no files needed
 let bus;
 function startSynth(){
