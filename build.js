@@ -2,12 +2,15 @@
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, 'events');
 const nat = (a, b) => a.localeCompare(b, undefined, { numeric: true });
+// slide order: compare names WITHOUT the extension, so "photo.jpg" comes before "photo (1).jpg" and 2.jpg before 10.jpg
+const base = f => f.replace(/\.[^.]+$/, '');
+const slideOrder = (a, b) => nat(base(a), base(b)) || nat(a, b);
 const list = fs.readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort(nat);
 const out = [];
 for (const dir of list) {
   const files = fs.readdirSync(path.join(root, dir));
   // slides = photos + videos (anything called voice.* is NOT a slide)
-  const imgs = files.filter(f => !/^voice\./i.test(f) && /\.(jpe?g|png|webp|avif|mp4|webm)$/i.test(f)).sort(nat);
+  const imgs = files.filter(f => !/^voice\./i.test(f) && /\.(jpe?g|png|webp|avif|mp4|webm)$/i.test(f)).sort(slideOrder);
   // voiceover = voice.mp3 (or voice.wav / voice.m4a); mp3 wins if there are several
   const rank = f => ['mp3', 'wav', 'm4a'].indexOf(f.split('.').pop().toLowerCase());
   const voice = files.filter(f => /^voice\.(mp3|wav|m4a)$/i.test(f)).sort((a, b) => rank(a) - rank(b))[0];

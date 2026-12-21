@@ -106,11 +106,11 @@ function layout(){
   const c=$('#crown'); c.style.left=pts[N+1].x+'px'; c.style.top=pts[N+1].y+'px';
   buildDeco(w,H); buildSparks(); setAvatar(avIdx, true);
 }
-const BN_NAMES=['আমাদের একাডেমিক পরিবেশ','স্কুলের প্রথম দিন','শিক্ষক প্রশিক্ষণ','স্পেলিং বি ও ছড়া অনুষ্ঠান','ফল উৎসব ২০২৫','হেলথ ক্যাম্প ২০২৫','শিক্ষা সফর ২০২৫','আবাসিক শিক্ষার্থীদের সফর','বার্ষিক পুরস্কার বিতরণ','নবীজি ﷺ-কে জানো','সম্মানিত অতিথিবৃন্দ','নসিহা প্রোগ্রাম ২০২৫','হিফজ প্রথম সবক','হিফজুল কুরআন সমাপনী','ল্যাঙ্গুয়েজ ও কম্পিউটার ক্লাব','জুলাই গণঅভ্যুত্থান আলোচনা সভা','ফল উৎসব ২০২৬','মেডিকেল ক্যাম্প ২০২৬'];
+const EN_NAMES=['Our Academic Interior','First Day at School','Teachers’ Training','Spelling Bee & Rhymes','Fruit Festival 2025','Health Camp 2025','Excursion 2025','Residential Excursion','Annual Prize Giving','Know The Prophet (SW)','Respected Guests','Nasiha Program 2025','Hifz First Sabaq','Hifjul Quran Completion','Language & Computer Club','July Uprising Discussion','Fruit Festival 2026','Medical Camp 2026'];
 function buildNodes(){
   const box=$('#nodes');
   MILESTONES.forEach((m,i)=>{
-    const b=document.createElement('button'); b.className='node'; b.innerHTML=`<svg class="gem" viewBox="0 0 24 24"><path d="M12 1l3 7 7 1-5 5 1.5 8L12 18l-6.5 4L7 14 2 9l7-1z" fill="url(#gGold)" stroke="#b97a10" stroke-width="1" stroke-linejoin="round"/></svg><span class="lab"><b>${BN_NAMES[i]||m.bn||m.short}</b><small>${m.short}</small></span>`;
+    const b=document.createElement('button'); b.className='node'; b.innerHTML=`<svg class="gem" viewBox="0 0 24 24"><path d="M12 1l3 7 7 1-5 5 1.5 8L12 18l-6.5 4L7 14 2 9l7-1z" fill="url(#gGold)" stroke="#b97a10" stroke-width="1" stroke-linejoin="round"/></svg><span class="lab"><b>${EN_NAMES[i]||m.short}</b></span>`;
     b.onclick=()=>{ initAudio(); play(i); }; box.appendChild(b); nodes.push(b);
   });
 }
@@ -225,6 +225,17 @@ function burst(x,y,big){                                   // golden star burst 
   setTimeout(()=>made.forEach(e=>e.remove()),1700);
 }
 
+/* ---- preloading: decode photos BEFORE they are shown so the timeline never stalls ---- */
+const imgCache=new Map(), vidCache=new Map();
+function preload(src){
+  if(isVideo(src)){ if(!vidCache.has(src)){ const v=document.createElement('video'); v.preload='auto'; v.muted=true; v.src=src; vidCache.set(src,v); } return Promise.resolve(); }
+  let e=imgCache.get(src);
+  if(!e){ const im=new Image(); im.decoding='async'; im.src=src; e={im,p:(im.decode?im.decode():new Promise(r=>{im.onload=im.onerror=r})).catch(()=>{})}; imgCache.set(src,e); }
+  return e.p;
+}
+const preloadMilestone=i=>MILESTONES[i]?Promise.all(MILESTONES[i].imgs.map(preload)):Promise.resolve();
+const ready=(src,ms=4000)=>Promise.race([preload(src),new Promise(r=>setTimeout(r,ms))]);
+
 /* ============ SCENE ============ */
 function setHud(i){
   const m=MILESTONES[i]; {const t=i<0?'Darul Arqam':m.title; const e=$('#hudTitle'); e.textContent=t; e.dataset.t=t; e.classList.toggle('long',t.length>24);}
@@ -300,6 +311,7 @@ async function playScene(i, tk){
   $('#capTitle').textContent=m.title; $('#capTag').textContent=m.tag.toUpperCase();
   const segs=$('#segs'); segs.innerHTML=''; for(let k=0;k<m.imgs.length;k++) segs.appendChild(document.createElement('i'));
   body.dataset.view='scene'; chime(true);
+  preloadMilestone(i); preloadMilestone(i+1);
   startVoice(m);                             // the voiceover starts together with the scene
   const mine=voice;
   card.classList.add('on');
@@ -307,6 +319,8 @@ async function playScene(i, tk){
     await wait((m.intro?INTRO_CARD_SECONDS:CARD_SECONDS)*1000, tk);
     card.classList.remove('on');
     for(let k=0;k<m.imgs.length;k++){
+      await ready(m.imgs[k]); if(tk!==token) throw 'cancel';
+      if(m.imgs[k+1]) preload(m.imgs[k+1]); if(m.imgs[k+2]) preload(m.imgs[k+2]);
       const v=addSlide(i,k); if(k) tick();
       if(v){                                   // VIDEO slide: duck the music, play to the end, then restore it
         segs.children[k].style.setProperty('--p',0);
@@ -325,7 +339,8 @@ async function playScene(i, tk){
 
 /* ============ FLOW ============ */
 async function play(i){
-  const tk=++token; cur=i; stopVoice(); setHud(i); body.dataset.view='map'; $('#slides').innerHTML='';
+  preloadMilestone(i);
+  const tk=++token; cur=i; stopVoice(); setHud(i); if(window.GL3D) GL3D.shot(i); body.dataset.view='map'; $('#slides').innerHTML='';
   try{
     markNodes(i-1<0?-1:i); nodes.forEach(n=>n.classList.remove('active'));
     await wait(450,tk);
@@ -368,7 +383,7 @@ function confetti(){
   c.innerHTML=''; for(let i=0;i<60;i++){ const e=document.createElement('i'); e.style.left=Math.random()*100+'%'; e.style.background=cols[i%5]; e.style.animationDuration=(3+Math.random()*4)+'s'; e.style.animationDelay=(-Math.random()*6)+'s'; c.appendChild(e); }
 }
 
-/* ============ SOUND (synthesised, no files) ============ */
+/* ============ SOUND (soft Islamic ambience, synthesised, no files) ============ */
 let ac, master, fileAudio, synthOn=false;
 /* auto-ducking: duck = 1 (normal music) ... DUCK_LEVEL (quiet while a voiceover or video plays) */
 let duck=1, duckTimer=null, duckTarget=1;
@@ -396,22 +411,43 @@ function initAudio(){
   fa.onerror=startSynth;
   fa.play().catch(()=>{ if(fa.error) startSynth(); });
 }
-// 2) otherwise: soft synthesised oud-like melody over a drone — no files needed
+// 2) otherwise: soft synthesised Islamic ambience (warm pad + gentle ney-like Hijaz phrases, with reverb) — no files needed
+let bus;
 function startSynth(){
   if(synthOn||!ac) return; synthOn=true; fileAudio=null;
-  const drone=()=>{ const t=ac.currentTime; [73.42,110,146.83].forEach(f=>tone(f,t,9,.05,'sine',3)); };
-  let last=2;
-  const pluck=()=>{
-    const t=ac.currentTime, step=[-2,-1,-1,0,1,1,2][Math.random()*7|0]; last=Math.max(0,Math.min(HZ.length-1,last+step));
-    const f=HZ[last]; tone(f,t,2.2,.11,'triangle',.01); tone(f*2,t,1.2,.035,'sine',.01);
+  // reverb bus (generated impulse response) -> master
+  bus=ac.createGain(); bus.gain.value=1; bus.connect(master);
+  const cv=ac.createConvolver(), len=ac.sampleRate*3.6, ir=ac.createBuffer(2,len,ac.sampleRate);
+  for(let c=0;c<2;c++){ const d=ir.getChannelData(c); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6); }
+  cv.buffer=ir; const wet=ac.createGain(); wet.gain.value=.55; bus.connect(cv); cv.connect(wet); wet.connect(master);
+  const lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3200;   // keep everything soft
+  master.disconnect(); master.connect(lp); lp.connect(ac.destination);
+  const pad=()=>{ const t=ac.currentTime; [[73.42,.05],[110,.04],[146.83,.03],[220,.018],[293.66,.012]].forEach(([f,v],i)=>{ tone(f,t,11,v,'sine',3.5); tone(f*1.003,t,11,v*.7,'sine',4); }); if(Math.random()<.5) tone(233.08,t+2,8,.012,'sine',3); };
+  // Hijaz phrases (indexes into HZ): slow, prayerful, ending on the tonic
+  const P=[[4,5,4,3,2,3,4],[7,6,5,4,3,2,1,0],[4,3,2,1,2,3],[0,1,2,3,4,5,6,7],[7,8,7,6,5,4,5,4],[3,2,1,2,3,4]];
+  let busy=false;
+  const phrase=()=>{
+    if(paused||busy||!ac) return; busy=true;
+    const p=P[Math.random()*P.length|0]; let t=ac.currentTime+.1;
+    p.forEach((ix,i)=>{ const d=i===p.length-1?3.2:1.1+Math.random()*.8; ney(HZ[ix]*(Math.random()<.2?.5:1),t,d+.6,.075); t+=d; });
+    setTimeout(()=>{ busy=false; },(t-ac.currentTime)*1000+2500);
   };
-  let n=0; drone(); setInterval(drone,7000);
-  setInterval(()=>{ if(paused) return; pluck(); if(++n%4===0) tone(HZ[0]/4,ac.currentTime,.5,.12,'sine',.01); },900);   // soft frame-drum pulse
+  pad(); setInterval(pad,9000); setTimeout(phrase,2500); setInterval(phrase,6500);
+  setInterval(()=>{ if(!paused&&Math.random()<.5) tone(HZ[4]*2,ac.currentTime,2.6,.02,'sine',.01); },4200);   // faint bell-like shimmer
+}
+// ney (reed flute) voice: sine + soft triangle, slow attack, gentle vibrato
+function ney(f,t0,dur,vol){
+  const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();
+  o.type='sine'; o2.type='triangle'; o.frequency.value=f; o2.frequency.value=f*2;
+  lfo.frequency.value=4.8+Math.random(); lg.gain.value=9; lfo.connect(lg); lg.connect(o.detune); lg.connect(o2.detune);
+  const g2=ac.createGain(); g2.gain.value=.18; o2.connect(g2); g2.connect(g); o.connect(g);
+  g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(vol,t0+.35); g.gain.setValueAtTime(vol,t0+Math.max(.4,dur-.7)); g.gain.linearRampToValueAtTime(.0001,t0+dur);
+  g.connect(bus||master); [o,o2,lfo].forEach(x=>{x.start(t0);x.stop(t0+dur+.05);});
 }
 function tone(f,t0,dur,vol,type='sine',att=.4){
   const o=ac.createOscillator(),g=ac.createGain(); o.type=type; o.frequency.value=f;
   g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(vol,t0+att); g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
-  o.connect(g); g.connect(master); o.start(t0); o.stop(t0+dur+.05);
+  o.connect(g); g.connect(bus||master); o.start(t0); o.stop(t0+dur+.05);
 }
 function chime(big){ if(!ac)return; const t=ac.currentTime; (big?[587,740,880,1175]:[440,587,740]).forEach((f,i)=>tone(f,t+i*.09,1,.07,'sine',.01)); }
 function sparkle(){ if(!ac)return; const t=ac.currentTime; [1047,1319,1568,2093,2637].forEach((f,i)=>tone(f,t+i*.055,.9,.045,'sine',.005)); }
@@ -422,7 +458,7 @@ function fanfare(){ if(!ac)return; const t=ac.currentTime; [587,740,880,1175,148
 buildNodes(); layout(); floaters($('#flStart'),8); floaters($('#flFin'),10); buildScene(); setHud(-1); avIdx=0; setAvatar(0);
 let rz; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(layout,150); });
 // preload photos quietly
-MILESTONES.forEach(m=>m.imgs.forEach(u=>{ if(!isVideo(u)) new Image().src=u; }));
+preloadMilestone(0);
 
 /* ============ BACKGROUND VIDEO (assets/video/bg.mp4) ============ */
 (function(){
@@ -444,3 +480,8 @@ MILESTONES.forEach(m=>m.imgs.forEach(u=>{ if(!isVideo(u)) new Image().src=u; }))
 if (location.hash === '#go') { setTimeout(()=>$('#btnStart').click(), 50); }
 
 (function(){ const n=document.getElementById('startCount'); if(n) n.textContent=MILESTONES.length; })();
+
+/* 3D camera: gentle mouse / tilt parallax on the storybook background */
+(function(){ const st=document.getElementById('story'); if(!st) return;
+  addEventListener('pointermove',e=>{ const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5; st.style.setProperty('--ry',(x*7).toFixed(2)+'deg'); st.style.setProperty('--rx',(-y*4).toFixed(2)+'deg'); },{passive:true});
+})();

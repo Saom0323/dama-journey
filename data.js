@@ -106,9 +106,9 @@ const MILESTONES = [
   "bn": "",
   "intro": false,
   "imgs": [
+   "events/10.Know%20The%20Prophet%20(SW)-25/WhatsApp%20Image%202026-12-19%20at%2012.23.32%20PM.jpeg",
    "events/10.Know%20The%20Prophet%20(SW)-25/WhatsApp%20Image%202026-12-19%20at%2012.23.32%20PM%20(1).jpeg",
-   "events/10.Know%20The%20Prophet%20(SW)-25/WhatsApp%20Image%202026-12-19%20at%2012.23.32%20PM%20(2).jpeg",
-   "events/10.Know%20The%20Prophet%20(SW)-25/WhatsApp%20Image%202026-12-19%20at%2012.23.32%20PM.jpeg"
+   "events/10.Know%20The%20Prophet%20(SW)-25/WhatsApp%20Image%202026-12-19%20at%2012.23.32%20PM%20(2).jpeg"
   ]
  },
  {
@@ -151,10 +151,10 @@ const MILESTONES = [
   "bn": "",
   "intro": false,
   "imgs": [
-   "events/14.Hifjul%20Quran%20Completition%20program%202025/WhatsApp%20Image%202026-12-19%20at%2012.13.56%20PM%20(1).jpeg",
    "events/14.Hifjul%20Quran%20Completition%20program%202025/WhatsApp%20Image%202026-12-19%20at%2012.13.56%20PM.jpeg",
-   "events/14.Hifjul%20Quran%20Completition%20program%202025/WhatsApp%20Image%202026-12-19%20at%2012.13.57%20PM%20(1).jpeg",
-   "events/14.Hifjul%20Quran%20Completition%20program%202025/WhatsApp%20Image%202026-12-19%20at%2012.13.57%20PM.jpeg"
+   "events/14.Hifjul%20Quran%20Completition%20program%202025/WhatsApp%20Image%202026-12-19%20at%2012.13.56%20PM%20(1).jpeg",
+   "events/14.Hifjul%20Quran%20Completition%20program%202025/WhatsApp%20Image%202026-12-19%20at%2012.13.57%20PM.jpeg",
+   "events/14.Hifjul%20Quran%20Completition%20program%202025/WhatsApp%20Image%202026-12-19%20at%2012.13.57%20PM%20(1).jpeg"
   ]
  },
  {
@@ -165,13 +165,13 @@ const MILESTONES = [
   "intro": false,
   "imgs": [
    "events/15.Our%20Language%20Club%20&%20Computer%20Club/WhatsApp%20Image%202026-12-19%20at%2012.15.20%20PM.jpeg",
-   "events/15.Our%20Language%20Club%20&%20Computer%20Club/WhatsApp%20Image%202026-12-19%20at%2012.15.21%20PM%20(1).jpeg",
    "events/15.Our%20Language%20Club%20&%20Computer%20Club/WhatsApp%20Image%202026-12-19%20at%2012.15.21%20PM.jpeg",
+   "events/15.Our%20Language%20Club%20&%20Computer%20Club/WhatsApp%20Image%202026-12-19%20at%2012.15.21%20PM%20(1).jpeg",
+   "events/15.Our%20Language%20Club%20&%20Computer%20Club/WhatsApp%20Image%202026-12-19%20at%2012.21.28%20PM.jpeg",
    "events/15.Our%20Language%20Club%20&%20Computer%20Club/WhatsApp%20Image%202026-12-19%20at%2012.21.28%20PM%20(1).jpeg",
    "events/15.Our%20Language%20Club%20&%20Computer%20Club/WhatsApp%20Image%202026-12-19%20at%2012.21.28%20PM%20(2).jpeg",
-   "events/15.Our%20Language%20Club%20&%20Computer%20Club/WhatsApp%20Image%202026-12-19%20at%2012.21.28%20PM.jpeg",
-   "events/15.Our%20Language%20Club%20&%20Computer%20Club/WhatsApp%20Image%202026-12-19%20at%2012.21.30%20PM%20(1).jpeg",
    "events/15.Our%20Language%20Club%20&%20Computer%20Club/WhatsApp%20Image%202026-12-19%20at%2012.21.30%20PM.jpeg",
+   "events/15.Our%20Language%20Club%20&%20Computer%20Club/WhatsApp%20Image%202026-12-19%20at%2012.21.30%20PM%20(1).jpeg",
    "events/15.Our%20Language%20Club%20&%20Computer%20Club/WhatsApp%20Image%202026-12-19%20at%2012.21.31%20PM.jpeg"
   ]
  },
@@ -183,9 +183,9 @@ const MILESTONES = [
   "intro": false,
   "imgs": [
    "events/16.%E0%A6%9C%E0%A7%81%E0%A6%B2%E0%A6%BE%E0%A6%87%20%E0%A6%97%E0%A6%A3%E0%A6%85%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%A4%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%B2%E0%A7%8B%E0%A6%9A%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A6%AD%E0%A6%BE/WhatsApp%20Image%202026-12-19%20at%2012.16.24%20PM.jpeg",
+   "events/16.%E0%A6%9C%E0%A7%81%E0%A6%B2%E0%A6%BE%E0%A6%87%20%E0%A6%97%E0%A6%A3%E0%A6%85%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%A4%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%B2%E0%A7%8B%E0%A6%9A%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A6%AD%E0%A6%BE/WhatsApp%20Image%202026-12-19%20at%2012.16.25%20PM.jpeg",
    "events/16.%E0%A6%9C%E0%A7%81%E0%A6%B2%E0%A6%BE%E0%A6%87%20%E0%A6%97%E0%A6%A3%E0%A6%85%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%A4%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%B2%E0%A7%8B%E0%A6%9A%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A6%AD%E0%A6%BE/WhatsApp%20Image%202026-12-19%20at%2012.16.25%20PM%20(1).jpeg",
-   "events/16.%E0%A6%9C%E0%A7%81%E0%A6%B2%E0%A6%BE%E0%A6%87%20%E0%A6%97%E0%A6%A3%E0%A6%85%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%A4%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%B2%E0%A7%8B%E0%A6%9A%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A6%AD%E0%A6%BE/WhatsApp%20Image%202026-12-19%20at%2012.16.25%20PM%20(2).jpeg",
-   "events/16.%E0%A6%9C%E0%A7%81%E0%A6%B2%E0%A6%BE%E0%A6%87%20%E0%A6%97%E0%A6%A3%E0%A6%85%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%A4%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%B2%E0%A7%8B%E0%A6%9A%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A6%AD%E0%A6%BE/WhatsApp%20Image%202026-12-19%20at%2012.16.25%20PM.jpeg"
+   "events/16.%E0%A6%9C%E0%A7%81%E0%A6%B2%E0%A6%BE%E0%A6%87%20%E0%A6%97%E0%A6%A3%E0%A6%85%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%A4%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%B2%E0%A7%8B%E0%A6%9A%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A6%AD%E0%A6%BE/WhatsApp%20Image%202026-12-19%20at%2012.16.25%20PM%20(2).jpeg"
   ]
  },
  {
@@ -196,20 +196,20 @@ const MILESTONES = [
   "intro": false,
   "imgs": [
    "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.18.29%20PM.jpeg",
+   "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.18.30%20PM.jpeg",
    "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.18.30%20PM%20(1).jpeg",
    "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.18.30%20PM%20(2).jpeg",
-   "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.18.30%20PM.jpeg",
    "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.18.31%20PM.jpeg",
    "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.18.36%20PM.jpeg",
-   "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.18.38%20PM%20(1).jpeg",
    "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.18.38%20PM.jpeg",
-   "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.18.39%20PM%20(1).jpeg",
+   "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.18.38%20PM%20(1).jpeg",
    "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.18.39%20PM.jpeg",
-   "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.18.40%20PM%20(1).jpeg",
+   "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.18.39%20PM%20(1).jpeg",
    "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.18.40%20PM.jpeg",
+   "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.18.40%20PM%20(1).jpeg",
    "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.18.41%20PM.jpeg",
-   "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.19.37%20PM%20(1).jpeg",
-   "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.19.37%20PM.jpeg"
+   "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.19.37%20PM.jpeg",
+   "events/17.Fruit%20Festival-2026/WhatsApp%20Image%202026-12-19%20at%2012.19.37%20PM%20(1).jpeg"
   ]
  },
  {
@@ -220,9 +220,9 @@ const MILESTONES = [
   "intro": false,
   "imgs": [
    "events/18.Medical%20Camp-2026/WhatsApp%20Image%202026-12-19%20at%2012.22.10%20PM.jpeg",
+   "events/18.Medical%20Camp-2026/WhatsApp%20Image%202026-12-19%20at%2012.22.11%20PM.jpeg",
    "events/18.Medical%20Camp-2026/WhatsApp%20Image%202026-12-19%20at%2012.22.11%20PM%20(1).jpeg",
-   "events/18.Medical%20Camp-2026/WhatsApp%20Image%202026-12-19%20at%2012.22.11%20PM%20(2).jpeg",
-   "events/18.Medical%20Camp-2026/WhatsApp%20Image%202026-12-19%20at%2012.22.11%20PM.jpeg"
+   "events/18.Medical%20Camp-2026/WhatsApp%20Image%202026-12-19%20at%2012.22.11%20PM%20(2).jpeg"
   ]
  }
 ];

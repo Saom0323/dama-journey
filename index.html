@@ -8,23 +8,99 @@
 </head>
 <body data-view="start">
 
-<!-- Looping background video (optional). Put your file at assets/video/bg.mp4.
-     If it is missing or cannot play, nothing breaks: the normal painted background is used. -->
-<video id="bgVid" src="assets/video/bg.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
+<!-- Cartoon school storybook background (pure SVG + CSS, offline). Shown behind the map and the slideshow. -->
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="story" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <g id="s-book"><path d="M6 20 Q28 10 50 22 Q72 10 94 20 V78 Q72 68 50 80 Q28 68 6 78Z" fill="#fff6df" stroke="#3a2a10" stroke-width="3" stroke-linejoin="round"/><path d="M50 22 V80" stroke="#3a2a10" stroke-width="3" fill="none"/><path d="M16 36 Q30 30 42 38M16 48 Q30 42 42 50M58 38 Q70 30 84 36M58 50 Q70 42 84 48" stroke="#1d5fbf" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    <g id="s-book2"><rect x="20" y="8" width="60" height="84" rx="6" fill="#e8564a" stroke="#3a2a10" stroke-width="3"/><rect x="20" y="8" width="12" height="84" rx="4" fill="#b8352b" stroke="#3a2a10" stroke-width="3"/><rect x="40" y="26" width="30" height="22" rx="4" fill="#ffe38a" stroke="#3a2a10" stroke-width="3"/></g>
+    <g id="s-pencil"><g transform="rotate(40 50 50)"><rect x="40" y="8" width="20" height="62" fill="#ffd23f" stroke="#3a2a10" stroke-width="3"/><path d="M40 70H60L50 92Z" fill="#f4c995" stroke="#3a2a10" stroke-width="3" stroke-linejoin="round"/><rect x="40" y="8" width="20" height="12" fill="#ff8fa3" stroke="#3a2a10" stroke-width="3"/></g></g>
+    <g id="s-abc"><rect x="12" y="12" width="76" height="76" rx="12" fill="#7fd6ff" stroke="#3a2a10" stroke-width="3"/><text x="50" y="64" font-family="Trebuchet MS,Arial" font-weight="900" font-size="38" text-anchor="middle" fill="#fff" stroke="#3a2a10" stroke-width="3" paint-order="stroke">ABC</text></g>
+    <g id="s-num"><rect x="12" y="12" width="76" height="76" rx="12" fill="#a8e063" stroke="#3a2a10" stroke-width="3"/><text x="50" y="64" font-family="Trebuchet MS,Arial" font-weight="900" font-size="38" text-anchor="middle" fill="#fff" stroke="#3a2a10" stroke-width="3" paint-order="stroke">123</text></g>
+    <g id="s-plane"><path d="M6 46L94 12 68 86 48 58Z" fill="#fff" stroke="#3a2a10" stroke-width="3" stroke-linejoin="round"/><path d="M94 12L48 58 44 78 56 64" fill="#cfe3ff" stroke="#3a2a10" stroke-width="3" stroke-linejoin="round"/></g>
+    <g id="s-balloon"><path d="M50 8C24 8 18 34 28 52 36 64 44 68 50 70 56 68 64 64 72 52 82 34 76 8 50 8Z" fill="#ff6b81" stroke="#3a2a10" stroke-width="3"/><path d="M50 70L44 78H56Z" fill="#c43b52" stroke="#3a2a10" stroke-width="3" stroke-linejoin="round"/><path d="M50 78Q40 90 50 98" fill="none" stroke="#3a2a10" stroke-width="2.5"/><path d="M34 26Q36 18 44 16" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/></g>
+    <g id="s-star"><path d="M50 8L62 36 92 38 69 58 77 88 50 72 23 88 31 58 8 38 38 36Z" fill="#ffd23f" stroke="#3a2a10" stroke-width="3" stroke-linejoin="round"/></g>
+    <g id="s-apple"><path d="M50 30Q20 18 14 50 12 84 38 90 50 94 62 90 88 84 86 50 80 18 50 30Z" fill="#ff4d4d" stroke="#3a2a10" stroke-width="3" stroke-linejoin="round"/><path d="M50 30Q50 16 58 8" stroke="#3a2a10" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M56 18Q72 8 80 20 66 28 56 18Z" fill="#6bd34a" stroke="#3a2a10" stroke-width="3"/></g>
+    <g id="s-tree"><rect x="46" y="70" width="12" height="40" rx="3" fill="#8b5a2b" stroke="#3a2a10" stroke-width="3"/><circle cx="52" cy="46" r="34" fill="#4fb35f" stroke="#3a2a10" stroke-width="3"/><circle cx="30" cy="58" r="22" fill="#5cc46c" stroke="#3a2a10" stroke-width="3"/><circle cx="76" cy="58" r="22" fill="#5cc46c" stroke="#3a2a10" stroke-width="3"/><circle cx="44" cy="38" r="6" fill="#ff6b6b"/><circle cx="64" cy="52" r="6" fill="#ff6b6b"/></g>
+    <g id="s-cloud"><path d="M30 60Q8 60 10 42 12 28 32 30 36 10 60 12 82 12 86 30 108 26 112 46 114 60 94 60Z" fill="#fff" stroke="#3a2a10" stroke-width="3" stroke-linejoin="round"/></g>
+  </defs></svg>
+
+  <div class="st-cam"><div class="st-cam2">
+  <div class="st-sky"></div>
+
+  <div class="st-clouds">
+    <div class="st-sun"><i></i><b></b></div>
+    <svg class="stc" style="top:14%;width:210px;animation-duration:95s;animation-delay:-20s" viewBox="0 0 120 70"><use href="#s-cloud"/></svg>
+    <svg class="stc" style="top:22%;width:150px;animation-duration:130s;animation-delay:-80s;opacity:.85" viewBox="0 0 120 70"><use href="#s-cloud"/></svg>
+    <svg class="stc" style="top:11%;width:260px;animation-duration:160s;animation-delay:-50s;opacity:.9" viewBox="0 0 120 70"><use href="#s-cloud"/></svg>
+    <svg class="stc" style="top:26%;width:120px;animation-duration:110s;animation-delay:-5s;opacity:.75" viewBox="0 0 120 70"><use href="#s-cloud"/></svg>
+  </div>
+
+  <svg class="st-land" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+    <g class="lyr l1"><path d="M-40 640Q260 520 600 610T1200 590T1660 560V900H-40Z" fill="#b6e3d2"/><path d="M-40 650Q200 590 420 640" stroke="#fff" stroke-opacity=".5" stroke-width="6" fill="none"/></g>
+    <g class="lyr l2">
+      <path d="M-40 720Q250 620 560 700T1100 680T1660 650V900H-40Z" fill="#86cf93" stroke="#3a2a10" stroke-width="3"/>
+      <!-- school -->
+      <g transform="translate(1040 -40)" stroke="#3a2a10" stroke-width="3" stroke-linejoin="round">
+        <rect x="70" y="600" width="90" height="80" fill="#ffd9a0"/><rect x="330" y="600" width="90" height="80" fill="#ffd9a0"/>
+        <rect x="130" y="540" width="200" height="140" fill="#ffe8bf"/>
+        <path d="M118 542L230 462 342 542Z" fill="#e8564a"/>
+        <path d="M60 602L115 566 170 602Z" fill="#e8564a"/><path d="M320 602L375 566 430 602Z" fill="#e8564a"/>
+        <circle cx="230" cy="512" r="16" fill="#fff"/><path d="M230 502V512H238" fill="none" stroke-linecap="round"/>
+        <rect x="203" y="610" width="54" height="70" rx="26" fill="#8b5a2b"/>
+        <g fill="#7fd6ff"><rect x="148" y="565" width="34" height="38" rx="5"/><rect x="278" y="565" width="34" height="38" rx="5"/><rect x="88" y="622" width="28" height="30" rx="5"/><rect x="374" y="622" width="28" height="30" rx="5"/></g>
+        <path d="M230 462V398" fill="none" stroke-width="4"/>
+        <path class="flag" d="M230 400Q256 388 280 400T330 400V428Q304 440 280 428T230 428Z" fill="#14a39a"/>
+      </g>
+    </g>
+    <g class="lyr l3">
+      <path d="M-40 800Q380 720 800 790T1660 760V900H-40Z" fill="#5fb36f" stroke="#3a2a10" stroke-width="3"/>
+      <g class="tree" style="--d:0s"><use href="#s-tree" x="90" y="580" width="190" height="190" /></g>
+      <g class="tree" style="--d:-1.4s"><use href="#s-tree" x="1380" y="590" width="200" height="200"/></g>
+      <g class="tree" style="--d:-2.6s"><use href="#s-tree" x="560" y="650" width="120" height="120"/></g>
+      <g fill="#fff" stroke="#3a2a10" stroke-width="2"><circle cx="360" cy="830" r="7"/><circle cx="410" cy="850" r="7"/><circle cx="980" cy="840" r="7"/><circle cx="1240" cy="830" r="7"/></g>
+      <g fill="#ffd23f"><circle cx="360" cy="830" r="3"/><circle cx="410" cy="850" r="3"/><circle cx="980" cy="840" r="3"/><circle cx="1240" cy="830" r="3"/></g>
+    </g>
+    <path d="M-40 870Q400 820 900 860T1660 840V900H-40Z" fill="#3f9a55" stroke="#3a2a10" stroke-width="3"/>
+  </svg>
+
+  <div class="st-float">
+    <svg class="sf f-flip" style="left:6%;top:58%;width:92px;animation-delay:-1s" viewBox="0 0 100 100"><use href="#s-book"/></svg>
+    <svg class="sf f-bob" style="left:90%;top:34%;width:78px;animation-delay:-3s" viewBox="0 0 100 100"><use href="#s-book2"/></svg>
+    <svg class="sf f-bob" style="left:15%;top:30%;width:70px;animation-delay:-2s" viewBox="0 0 100 100"><use href="#s-abc"/></svg>
+    <svg class="sf f-spin" style="left:58%;top:74%;width:60px;animation-delay:-4s" viewBox="0 0 100 100"><use href="#s-num"/></svg>
+    <svg class="sf f-bob" style="left:48%;top:12%;width:62px;animation-delay:-5s" viewBox="0 0 100 100"><use href="#s-pencil"/></svg>
+    <svg class="sf f-spin" style="left:3%;top:12%;width:46px" viewBox="0 0 100 100"><use href="#s-star"/></svg>
+    <svg class="sf f-spin" style="left:72%;top:8%;width:40px;animation-delay:-3s" viewBox="0 0 100 100"><use href="#s-star"/></svg>
+    <svg class="sf f-bob" style="left:94%;top:74%;width:56px;animation-delay:-2s" viewBox="0 0 100 100"><use href="#s-apple"/></svg>
+    <svg class="sf f-rise" style="left:24%;width:64px;animation-duration:26s" viewBox="0 0 100 100"><use href="#s-balloon"/></svg>
+    <svg class="sf f-rise" style="left:62%;width:54px;animation-duration:34s;animation-delay:-14s" viewBox="0 0 100 100"><use href="#s-balloon"/></svg>
+    <svg class="sf f-plane" style="top:20%;width:54px;animation-duration:28s" viewBox="0 0 100 100"><use href="#s-plane"/></svg>
+    <svg class="sf f-plane" style="top:40%;width:40px;animation-duration:38s;animation-delay:-18s" viewBox="0 0 100 100"><use href="#s-plane"/></svg>
+    <svg class="sf bird" style="top:14%;animation-duration:30s" width="44" viewBox="0 0 44 20"><path d="M2 14Q12 -2 22 12 32 -2 42 14" fill="none" stroke="#3a2a10" stroke-width="3" stroke-linecap="round"/></svg>
+    <svg class="sf bird" style="top:22%;animation-duration:42s;animation-delay:-12s" width="32" viewBox="0 0 44 20"><path d="M2 14Q12 -2 22 12 32 -2 42 14" fill="none" stroke="#3a2a10" stroke-width="3" stroke-linecap="round"/></svg>
+  </div>
+  <svg class="st-fg" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice"><g class="grass" stroke="#3a2a10" stroke-width="3" stroke-linejoin="round">
+    <g style="--d:0s"><path d="M20 300Q30 220 12 170 50 215 60 300Z" fill="#3f9a55"/><path d="M60 300Q80 200 70 140 110 200 110 300Z" fill="#59b86b"/><path d="M110 300Q130 230 150 200 160 250 160 300Z" fill="#3f9a55"/><g transform="translate(150 200)"><circle r="16" fill="#ff8fa3"/><circle r="6" fill="#ffd23f"/></g></g>
+    <g style="--d:-1.2s"><path d="M1440 300Q1450 210 1430 150 1480 205 1490 300Z" fill="#3f9a55"/><path d="M1490 300Q1510 200 1520 130 1550 200 1550 300Z" fill="#59b86b"/><path d="M1550 300Q1570 230 1600 190 1610 250 1610 300Z" fill="#3f9a55"/><g transform="translate(1468 150)"><circle r="16" fill="#fff"/><circle r="6" fill="#ffd23f"/></g></g>
+  </g></svg>
+  </div></div>
+  <div class="st-shade"></div>
+</div>
 
 <!-- START -->
 <div id="start">
   <div class="start-stars"></div><div class="floaters" id="flStart"></div>
   <div class="start-card">
     <div class="logo-ring"><img src="assets/logo.png" alt="Darul Arqam Model Academy"></div>
-    <p class="kicker">Our Journey So Far</p>
+    <div class="start-txt"><p class="kicker">Our Journey So Far</p>
     <h1>Darul Arqam<br>Model Academy</h1>
     <p class="bn">দারুল আরকাম মডেল একাডেমি</p>
     <div class="rule"><i></i><b>✦</b><i></i></div>
     <p class="est">Established 2024</p>
     <ul class="start-meta"><li><strong id="startCount">18</strong><span>Milestones</span></li><li><strong>2024–26</strong><span>Years of growth</span></li></ul>
     <button id="btnStart" class="big-btn">Begin the Journey <span>→</span></button>
-    <p class="hint">Sound on for the best experience · mute anytime</p>
+    <p class="hint">Sound on for the best experience · mute anytime</p></div>
   </div>
 </div>
 
@@ -267,6 +343,8 @@
 </defs></svg>
 
 <script src="data.js"></script>
+<script src="assets/lib/three.min.js"></script>
+<script src="bg3d.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
