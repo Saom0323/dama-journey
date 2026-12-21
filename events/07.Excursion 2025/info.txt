@@ -1,0 +1,3 @@
+title: Excursion 2025
+short: Excursion
+tag: 2025

@@ -1,0 +1,5 @@
+title: Our Academic Interior
+short: Our Campus
+tag: Welcome to our campus
+bn: দারুল আরকাম মডেল একাডেমি
+intro: yes

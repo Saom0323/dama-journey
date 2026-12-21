@@ -1,0 +1,3 @@
+title: Spelling Bee & Rhyme Program
+short: Spelling Bee
+tag: Competition
