@@ -10,7 +10,15 @@ const MILESTONES = [
    "events/01.Our%20Academic%20Interior/1.jpg",
    "events/01.Our%20Academic%20Interior/2.jpg",
    "events/01.Our%20Academic%20Interior/3.jpg",
-   "events/01.Our%20Academic%20Interior/4.mp4"
+   "events/01.Our%20Academic%20Interior/4.jpeg",
+   "events/01.Our%20Academic%20Interior/4.mp4",
+   "events/01.Our%20Academic%20Interior/5.jpeg",
+   "events/01.Our%20Academic%20Interior/6.jpeg",
+   "events/01.Our%20Academic%20Interior/7.jpeg",
+   "events/01.Our%20Academic%20Interior/8.jpeg",
+   "events/01.Our%20Academic%20Interior/9.jpeg",
+   "events/01.Our%20Academic%20Interior/10.jpeg",
+   "events/01.Our%20Academic%20Interior/11.jpeg"
   ]
  },
  {
@@ -21,7 +29,17 @@ const MILESTONES = [
   "intro": false,
   "imgs": [
    "events/02.1st%20Day%20at%20School/1.jpg",
-   "events/02.1st%20Day%20at%20School/2.jpg"
+   "events/02.1st%20Day%20at%20School/2.jpg",
+   "events/02.1st%20Day%20at%20School/3.jpeg",
+   "events/02.1st%20Day%20at%20School/4.jpeg",
+   "events/02.1st%20Day%20at%20School/5.jpeg",
+   "events/02.1st%20Day%20at%20School/6.jpeg",
+   "events/02.1st%20Day%20at%20School/7.jpeg",
+   "events/02.1st%20Day%20at%20School/8.jpeg",
+   "events/02.1st%20Day%20at%20School/9.jpeg",
+   "events/02.1st%20Day%20at%20School/10.jpeg",
+   "events/02.1st%20Day%20at%20School/11.jpeg",
+   "events/02.1st%20Day%20at%20School/12.jpeg"
   ]
  },
  {
@@ -31,8 +49,15 @@ const MILESTONES = [
   "bn": "",
   "intro": false,
   "imgs": [
-   "events/03.Teachers%20Training/1.jpg",
-   "events/03.Teachers%20Training/2.jpg"
+   "events/03.Ours%20teachers%20training,%20Visiting/1.jpg",
+   "events/03.Ours%20teachers%20training,%20Visiting/2.jpg",
+   "events/03.Ours%20teachers%20training,%20Visiting/3.jpeg",
+   "events/03.Ours%20teachers%20training,%20Visiting/4.jpeg",
+   "events/03.Ours%20teachers%20training,%20Visiting/5.jpeg",
+   "events/03.Ours%20teachers%20training,%20Visiting/6.jpeg",
+   "events/03.Ours%20teachers%20training,%20Visiting/7.jpeg",
+   "events/03.Ours%20teachers%20training,%20Visiting/8.jpeg",
+   "events/03.Ours%20teachers%20training,%20Visiting/9.jpeg"
   ]
  },
  {
@@ -42,7 +67,10 @@ const MILESTONES = [
   "bn": "",
   "intro": false,
   "imgs": [
-   "events/04.Spelling%20Bee/1.jpg"
+   "events/04.Spelling%20Bee/1.jpg",
+   "events/04.Spelling%20Bee/2.jpeg",
+   "events/04.Spelling%20Bee/3.jpeg",
+   "events/04.Spelling%20Bee/4.jpeg"
   ]
  },
  {
@@ -53,7 +81,16 @@ const MILESTONES = [
   "intro": false,
   "imgs": [
    "events/05.Fruit%20Festival%202025/1.jpg",
-   "events/05.Fruit%20Festival%202025/2.jpg"
+   "events/05.Fruit%20Festival%202025/2.jpg",
+   "events/05.Fruit%20Festival%202025/3.jpeg",
+   "events/05.Fruit%20Festival%202025/4.jpeg",
+   "events/05.Fruit%20Festival%202025/5.jpeg",
+   "events/05.Fruit%20Festival%202025/6.jpeg",
+   "events/05.Fruit%20Festival%202025/7.jpeg",
+   "events/05.Fruit%20Festival%202025/8.jpeg",
+   "events/05.Fruit%20Festival%202025/9.jpeg",
+   "events/05.Fruit%20Festival%202025/10.jpeg",
+   "events/05.Fruit%20Festival%202025/11.jpeg"
   ]
  },
  {
@@ -64,7 +101,11 @@ const MILESTONES = [
   "intro": false,
   "imgs": [
    "events/06.Health%20Camp%202025/1.jpg",
-   "events/06.Health%20Camp%202025/2.jpg"
+   "events/06.Health%20Camp%202025/2.jpg",
+   "events/06.Health%20Camp%202025/3.jpeg",
+   "events/06.Health%20Camp%202025/4.jpeg",
+   "events/06.Health%20Camp%202025/5.jpeg",
+   "events/06.Health%20Camp%202025/6.jpeg"
   ]
  },
  {
@@ -74,7 +115,13 @@ const MILESTONES = [
   "bn": "",
   "intro": false,
   "imgs": [
-   "events/07.Excursion%202025/1.jpg"
+   "events/07.Excursion%202025/1.jpg",
+   "events/07.Excursion%202025/2.jpeg",
+   "events/07.Excursion%202025/3.jpeg",
+   "events/07.Excursion%202025/4.jpeg",
+   "events/07.Excursion%202025/5.jpeg",
+   "events/07.Excursion%202025/6.jpeg",
+   "events/07.Excursion%202025/7.jpeg"
   ]
  },
  {
@@ -85,30 +132,29 @@ const MILESTONES = [
   "intro": false,
   "imgs": [
    "events/08.Residential%20Excursion%202025/1.jpg",
-   "events/08.Residential%20Excursion%202025/2.jpg"
+   "events/08.Residential%20Excursion%202025/2.jpg",
+   "events/08.Residential%20Excursion%202025/3.jpeg",
+   "events/08.Residential%20Excursion%202025/4.jpeg",
+   "events/08.Residential%20Excursion%202025/5.jpeg",
+   "events/08.Residential%20Excursion%202025/6.jpeg",
+   "events/08.Residential%20Excursion%202025/7.jpeg",
+   "events/08.Residential%20Excursion%202025/8.jpeg"
   ]
  },
  {
-  "title": "Annual Prize Giving Ceremony 2025",
-  "short": "Prize Giving",
-  "tag": "2025",
+  "title": "Chairman Visit: Madrasha Education Board",
+  "short": "Chairman Visit",
+  "tag": "Honorable Chairman, Bangladesh Madrasha Education Board",
   "bn": "",
   "intro": false,
   "imgs": [
-   "events/09.Annual%20Prize%20Giving%202025/1.jpg",
-   "events/09.Annual%20Prize%20Giving%202025/2.jpg"
-  ]
- },
- {
-  "title": "Know The Prophet (SW)-25",
-  "short": "Know The Prophet (SW)-25",
-  "tag": "",
-  "bn": "",
-  "intro": false,
-  "imgs": [
-   "events/10.Know%20The%20Prophet%20(SW)-25/WhatsApp%20Image%202026-12-19%20at%2012.23.32%20PM.jpeg",
-   "events/10.Know%20The%20Prophet%20(SW)-25/WhatsApp%20Image%202026-12-19%20at%2012.23.32%20PM%20(1).jpeg",
-   "events/10.Know%20The%20Prophet%20(SW)-25/WhatsApp%20Image%202026-12-19%20at%2012.23.32%20PM%20(2).jpeg"
+   "events/10.Professor%20Mian%20Muhammad%20Nurul%20Haq%20(%20Honorable%20Chairman,%20Bangladesh%20Madrasha%20Education%20Board,%20Ministry%20of%20Education)/1.jpeg",
+   "events/10.Professor%20Mian%20Muhammad%20Nurul%20Haq%20(%20Honorable%20Chairman,%20Bangladesh%20Madrasha%20Education%20Board,%20Ministry%20of%20Education)/2.jpeg",
+   "events/10.Professor%20Mian%20Muhammad%20Nurul%20Haq%20(%20Honorable%20Chairman,%20Bangladesh%20Madrasha%20Education%20Board,%20Ministry%20of%20Education)/3.jpeg",
+   "events/10.Professor%20Mian%20Muhammad%20Nurul%20Haq%20(%20Honorable%20Chairman,%20Bangladesh%20Madrasha%20Education%20Board,%20Ministry%20of%20Education)/4.jpeg",
+   "events/10.Professor%20Mian%20Muhammad%20Nurul%20Haq%20(%20Honorable%20Chairman,%20Bangladesh%20Madrasha%20Education%20Board,%20Ministry%20of%20Education)/5.jpeg",
+   "events/10.Professor%20Mian%20Muhammad%20Nurul%20Haq%20(%20Honorable%20Chairman,%20Bangladesh%20Madrasha%20Education%20Board,%20Ministry%20of%20Education)/6.jpeg",
+   "events/10.Professor%20Mian%20Muhammad%20Nurul%20Haq%20(%20Honorable%20Chairman,%20Bangladesh%20Madrasha%20Education%20Board,%20Ministry%20of%20Education)/7.jpeg"
   ]
  },
  {
@@ -118,19 +164,21 @@ const MILESTONES = [
   "bn": "",
   "intro": false,
   "imgs": [
-   "events/11.Respected%20Guests/1.jpg",
-   "events/11.Respected%20Guests/2.jpg"
+   "events/11.Our%20Academic%20director%20Dr.Tofikur%20Nahar%20Muna%20visited%20our%20campus/1.jpg",
+   "events/11.Our%20Academic%20director%20Dr.Tofikur%20Nahar%20Muna%20visited%20our%20campus/2.jpeg",
+   "events/11.Our%20Academic%20director%20Dr.Tofikur%20Nahar%20Muna%20visited%20our%20campus/3.jpeg"
   ]
  },
  {
-  "title": "Nasiha Program 2025",
-  "short": "Nasiha",
+  "title": "Know The Prophet (SM) 2025",
+  "short": "Know The Prophet 2025",
   "tag": "2025",
   "bn": "",
   "intro": false,
   "imgs": [
-   "events/12.Nasiha%20Program%202025/1.jpg",
-   "events/12.Nasiha%20Program%202025/2.jpg"
+   "events/12.Know%20The%20Prophet%20(Sm)-2025/1.jpeg",
+   "events/12.Know%20The%20Prophet%20(Sm)-2025/2.jpeg",
+   "events/12.Know%20The%20Prophet%20(Sm)-2025/3.jpeg"
   ]
  },
  {
@@ -141,13 +189,39 @@ const MILESTONES = [
   "intro": false,
   "imgs": [
    "events/13.Hifz%201st%20Sabaq%20Programm/1.jpg",
-   "events/13.Hifz%201st%20Sabaq%20Programm/2.jpg"
+   "events/13.Hifz%201st%20Sabaq%20Programm/2.jpg",
+   "events/13.Hifz%201st%20Sabaq%20Programm/3.jpeg",
+   "events/13.Hifz%201st%20Sabaq%20Programm/4.jpeg",
+   "events/13.Hifz%201st%20Sabaq%20Programm/5.jpeg",
+   "events/13.Hifz%201st%20Sabaq%20Programm/6.jpeg",
+   "events/13.Hifz%201st%20Sabaq%20Programm/7.jpeg",
+   "events/13.Hifz%201st%20Sabaq%20Programm/8.jpeg",
+   "events/13.Hifz%201st%20Sabaq%20Programm/9.jpeg",
+   "events/13.Hifz%201st%20Sabaq%20Programm/10.jpeg",
+   "events/13.Hifz%201st%20Sabaq%20Programm/11.jpeg"
   ]
  },
  {
-  "title": "Hifjul Quran Completition program 2025",
-  "short": "Hifjul Quran Completition program 2025",
-  "tag": "",
+  "title": "Annual Prize Giving Ceremony 2025",
+  "short": "Prize Giving",
+  "tag": "2025",
+  "bn": "",
+  "intro": false,
+  "imgs": [
+   "events/14.Annual%20Prize%20Giving%202025/1.jpeg",
+   "events/14.Annual%20Prize%20Giving%202025/2.jpeg",
+   "events/14.Annual%20Prize%20Giving%202025/3.jpeg",
+   "events/14.Annual%20Prize%20Giving%202025/4.jpeg",
+   "events/14.Annual%20Prize%20Giving%202025/5.jpeg",
+   "events/14.Annual%20Prize%20Giving%202025/6.jpeg",
+   "events/14.Annual%20Prize%20Giving%202025/7.jpeg",
+   "events/14.Annual%20Prize%20Giving%202025/8.jpeg"
+  ]
+ },
+ {
+  "title": "Hifjul Quran Completion 2025",
+  "short": "Hifjul Quran",
+  "tag": "2025",
   "bn": "",
   "intro": false,
   "imgs": [
@@ -158,8 +232,22 @@ const MILESTONES = [
   ]
  },
  {
-  "title": "Our Language Club & Computer Club",
-  "short": "Our Language Club & Computer Club",
+  "title": "Nasiha Program 2025",
+  "short": "Nasiha",
+  "tag": "2025",
+  "bn": "",
+  "intro": false,
+  "imgs": [
+   "events/15.Nasiha%20Program%202025/1.jpg",
+   "events/15.Nasiha%20Program%202025/2.jpg",
+   "events/15.Nasiha%20Program%202025/3.jpeg",
+   "events/15.Nasiha%20Program%202025/4.jpeg",
+   "events/15.Nasiha%20Program%202025/5.jpeg"
+  ]
+ },
+ {
+  "title": "Language Club & Computer Club",
+  "short": "Language & Computer Club",
   "tag": "",
   "bn": "",
   "intro": false,
@@ -176,12 +264,16 @@ const MILESTONES = [
   ]
  },
  {
-  "title": "জুলাই গণঅভ্যুত্থান আলোচনা সভা",
-  "short": "জুলাই গণঅভ্যুত্থান আলোচনা সভা",
-  "tag": "",
+  "title": "July Uprising Discussion",
+  "short": "July Uprising",
+  "tag": "আলোচনা সভা",
   "bn": "",
   "intro": false,
   "imgs": [
+   "events/16.%E0%A6%9C%E0%A7%81%E0%A6%B2%E0%A6%BE%E0%A6%87%20%E0%A6%97%E0%A6%A3%E0%A6%85%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%A4%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%B2%E0%A7%8B%E0%A6%9A%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A6%AD%E0%A6%BE/1.jpeg",
+   "events/16.%E0%A6%9C%E0%A7%81%E0%A6%B2%E0%A6%BE%E0%A6%87%20%E0%A6%97%E0%A6%A3%E0%A6%85%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%A4%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%B2%E0%A7%8B%E0%A6%9A%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A6%AD%E0%A6%BE/2.jpeg",
+   "events/16.%E0%A6%9C%E0%A7%81%E0%A6%B2%E0%A6%BE%E0%A6%87%20%E0%A6%97%E0%A6%A3%E0%A6%85%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%A4%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%B2%E0%A7%8B%E0%A6%9A%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A6%AD%E0%A6%BE/3.jpeg",
+   "events/16.%E0%A6%9C%E0%A7%81%E0%A6%B2%E0%A6%BE%E0%A6%87%20%E0%A6%97%E0%A6%A3%E0%A6%85%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%A4%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%B2%E0%A7%8B%E0%A6%9A%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A6%AD%E0%A6%BE/4.jpeg",
    "events/16.%E0%A6%9C%E0%A7%81%E0%A6%B2%E0%A6%BE%E0%A6%87%20%E0%A6%97%E0%A6%A3%E0%A6%85%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%A4%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%B2%E0%A7%8B%E0%A6%9A%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A6%AD%E0%A6%BE/WhatsApp%20Image%202026-12-19%20at%2012.16.24%20PM.jpeg",
    "events/16.%E0%A6%9C%E0%A7%81%E0%A6%B2%E0%A6%BE%E0%A6%87%20%E0%A6%97%E0%A6%A3%E0%A6%85%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%A4%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%B2%E0%A7%8B%E0%A6%9A%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A6%AD%E0%A6%BE/WhatsApp%20Image%202026-12-19%20at%2012.16.25%20PM.jpeg",
    "events/16.%E0%A6%9C%E0%A7%81%E0%A6%B2%E0%A6%BE%E0%A6%87%20%E0%A6%97%E0%A6%A3%E0%A6%85%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%A4%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%20%E0%A6%86%E0%A6%B2%E0%A7%8B%E0%A6%9A%E0%A6%A8%E0%A6%BE%20%E0%A6%B8%E0%A6%AD%E0%A6%BE/WhatsApp%20Image%202026-12-19%20at%2012.16.25%20PM%20(1).jpeg",
@@ -189,9 +281,9 @@ const MILESTONES = [
   ]
  },
  {
-  "title": "Fruit Festival-2026",
-  "short": "Fruit Festival-2026",
-  "tag": "",
+  "title": "Fruit Festival 2026",
+  "short": "Fruit Festival 2026",
+  "tag": "2026",
   "bn": "",
   "intro": false,
   "imgs": [
@@ -213,9 +305,9 @@ const MILESTONES = [
   ]
  },
  {
-  "title": "Medical Camp-2026",
-  "short": "Medical Camp-2026",
-  "tag": "",
+  "title": "Medical Camp 2026",
+  "short": "Medical Camp 2026",
+  "tag": "2026",
   "bn": "",
   "intro": false,
   "imgs": [
@@ -223,6 +315,94 @@ const MILESTONES = [
    "events/18.Medical%20Camp-2026/WhatsApp%20Image%202026-12-19%20at%2012.22.11%20PM.jpeg",
    "events/18.Medical%20Camp-2026/WhatsApp%20Image%202026-12-19%20at%2012.22.11%20PM%20(1).jpeg",
    "events/18.Medical%20Camp-2026/WhatsApp%20Image%202026-12-19%20at%2012.22.11%20PM%20(2).jpeg"
+  ]
+ },
+ {
+  "title": "Our Students' Achievements",
+  "short": "Achievements",
+  "tag": "",
+  "bn": "",
+  "intro": false,
+  "imgs": [
+   "events/19.Our%20Student's%20Achivements/1.jpeg",
+   "events/19.Our%20Student's%20Achivements/2.jpeg",
+   "events/19.Our%20Student's%20Achivements/3.jpeg",
+   "events/19.Our%20Student's%20Achivements/4.jpeg",
+   "events/19.Our%20Student's%20Achivements/5.jpeg",
+   "events/19.Our%20Student's%20Achivements/6.jpeg"
+  ]
+ },
+ {
+  "title": "Know The Prophet (SM) 2026",
+  "short": "Know The Prophet 2026",
+  "tag": "2026",
+  "bn": "",
+  "intro": false,
+  "imgs": [
+   "events/20.Know%20The%20Prophet%20(Sm)-2026/WhatsApp%20Image%202026-12-19%20at%2012.25.45%20PM.jpeg",
+   "events/20.Know%20The%20Prophet%20(Sm)-2026/WhatsApp%20Image%202026-12-19%20at%2012.25.45%20PM%20(1).jpeg",
+   "events/20.Know%20The%20Prophet%20(Sm)-2026/WhatsApp%20Image%202026-12-19%20at%2012.25.45%20PM%20(2).jpeg",
+   "events/20.Know%20The%20Prophet%20(Sm)-2026/WhatsApp%20Image%202026-12-19%20at%2012.25.45%20PM%20(3).jpeg",
+   "events/20.Know%20The%20Prophet%20(Sm)-2026/WhatsApp%20Image%202026-12-19%20at%2012.25.45%20PM%20(4).jpeg",
+   "events/20.Know%20The%20Prophet%20(Sm)-2026/WhatsApp%20Image%202026-12-19%20at%2012.25.45%20PM%20(5).jpeg",
+   "events/20.Know%20The%20Prophet%20(Sm)-2026/WhatsApp%20Image%202026-12-19%20at%2012.25.45%20PM%20(6).jpeg",
+   "events/20.Know%20The%20Prophet%20(Sm)-2026/WhatsApp%20Image%202026-12-19%20at%2012.25.45%20PM%20(7).jpeg",
+   "events/20.Know%20The%20Prophet%20(Sm)-2026/WhatsApp%20Image%202026-12-19%20at%2012.25.45%20PM%20(8).jpeg",
+   "events/20.Know%20The%20Prophet%20(Sm)-2026/WhatsApp%20Image%202026-12-19%20at%2012.25.45%20PM%20(9).jpeg"
+  ]
+ },
+ {
+  "title": "Cultural Fest",
+  "short": "Cultural Fest",
+  "tag": "",
+  "bn": "",
+  "intro": false,
+  "imgs": [
+   "events/21.Cultural%20Fest/WhatsApp%20Image%202026-12-19%20at%2012.40.09%20PM.jpeg",
+   "events/21.Cultural%20Fest/WhatsApp%20Image%202026-12-19%20at%2012.40.09%20PM%20(1).jpeg",
+   "events/21.Cultural%20Fest/WhatsApp%20Image%202026-12-19%20at%2012.40.09%20PM%20(2).jpeg",
+   "events/21.Cultural%20Fest/WhatsApp%20Image%202026-12-19%20at%2012.40.09%20PM%20(3).jpeg",
+   "events/21.Cultural%20Fest/WhatsApp%20Image%202026-12-19%20at%2012.40.09%20PM%20(4).jpeg",
+   "events/21.Cultural%20Fest/WhatsApp%20Image%202026-12-21%20at%202.52.30%20PM.jpeg",
+   "events/21.Cultural%20Fest/WhatsApp%20Image%202026-12-21%20at%202.52.30%20PM%20(1).jpeg"
+  ]
+ },
+ {
+  "title": "Residential Excursion 2026",
+  "short": "Residential Trip 2026",
+  "tag": "2026",
+  "bn": "",
+  "intro": false,
+  "imgs": [
+   "events/22.Residential%20Excursion-2026/WhatsApp%20Image%202026-12-20%20at%2011.41.09%20AM.jpeg",
+   "events/22.Residential%20Excursion-2026/WhatsApp%20Image%202026-12-20%20at%2011.41.10%20AM.jpeg",
+   "events/22.Residential%20Excursion-2026/WhatsApp%20Image%202026-12-20%20at%2011.41.17%20AM.jpeg",
+   "events/22.Residential%20Excursion-2026/WhatsApp%20Image%202026-12-20%20at%2011.41.17%20AM%20(1).jpeg",
+   "events/22.Residential%20Excursion-2026/WhatsApp%20Image%202026-12-20%20at%2011.41.22%20AM.jpeg",
+   "events/22.Residential%20Excursion-2026/WhatsApp%20Image%202026-12-20%20at%2011.41.23%20AM.jpeg",
+   "events/22.Residential%20Excursion-2026/WhatsApp%20Image%202026-12-20%20at%2011.41.26%20AM.jpeg",
+   "events/22.Residential%20Excursion-2026/WhatsApp%20Image%202026-12-20%20at%2011.41.28%20AM.jpeg",
+   "events/22.Residential%20Excursion-2026/WhatsApp%20Image%202026-12-20%20at%2011.41.29%20AM.jpeg",
+   "events/22.Residential%20Excursion-2026/WhatsApp%20Image%202026-12-20%20at%2011.41.30%20AM.jpeg",
+   "events/22.Residential%20Excursion-2026/WhatsApp%20Image%202026-12-20%20at%2011.41.38%20AM.jpeg",
+   "events/22.Residential%20Excursion-2026/WhatsApp%20Image%202026-12-20%20at%2011.41.39%20AM.jpeg",
+   "events/22.Residential%20Excursion-2026/WhatsApp%20Image%202026-12-20%20at%2011.41.46%20AM.jpeg",
+   "events/22.Residential%20Excursion-2026/WhatsApp%20Image%202026-12-20%20at%2011.41.47%20AM.jpeg",
+   "events/22.Residential%20Excursion-2026/WhatsApp%20Image%202026-12-20%20at%2011.41.49%20AM.jpeg"
+  ]
+ },
+ {
+  "title": "Naseeha & Victory Program",
+  "short": "Naseeha & Victory",
+  "tag": "",
+  "bn": "",
+  "intro": false,
+  "imgs": [
+   "events/23.Naseeha%20&%20Victory%20Program/WhatsApp%20Image%202026-12-21%20at%203.18.39%20PM.jpeg",
+   "events/23.Naseeha%20&%20Victory%20Program/WhatsApp%20Image%202026-12-21%20at%203.18.40%20PM.jpeg",
+   "events/23.Naseeha%20&%20Victory%20Program/WhatsApp%20Image%202026-12-21%20at%203.18.40%20PM%20(1).jpeg",
+   "events/23.Naseeha%20&%20Victory%20Program/WhatsApp%20Image%202026-12-21%20at%203.18.40%20PM%20(2).jpeg",
+   "events/23.Naseeha%20&%20Victory%20Program/WhatsApp%20Image%202026-12-21%20at%203.18.41%20PM.jpeg"
   ]
  }
 ];

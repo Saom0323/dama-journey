@@ -1,0 +1,3 @@
+title: Residential Excursion 2026
+short: Residential Trip 2026
+tag: 2026

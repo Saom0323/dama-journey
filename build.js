@@ -5,15 +5,50 @@ const nat = (a, b) => a.localeCompare(b, undefined, { numeric: true });
 // slide order: compare names WITHOUT the extension, so "photo.jpg" comes before "photo (1).jpg" and 2.jpg before 10.jpg
 const base = f => f.replace(/\.[^.]+$/, '');
 const slideOrder = (a, b) => nat(base(a), base(b)) || nat(a, b);
+const MEDIA = /\.(jpe?g|jfif|png|webp|avif|gif|bmp|mp4|webm|m4v|mov|ogv)$/i;
+const UNSUPPORTED = /\.(heic|heif|tiff?|raw|cr2|nef|dng|mkv|avi|wmv)$/i;   // browsers cannot show these -> we warn
+const warn = [];
+// read pixel size of jpg/png/webp/gif without any library (returns null if unknown)
+function dims(file) {
+  try {
+    const fd = fs.openSync(file, 'r'), b = Buffer.alloc(65536); const n = fs.readSync(fd, b, 0, 65536, 0); fs.closeSync(fd);
+    if (b[0] === 0x89 && b[1] === 0x50) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+    if (b.toString('ascii', 0, 3) === 'GIF') return [b.readUInt16LE(6), b.readUInt16LE(8)];
+    if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+      const t = b.toString('ascii', 12, 16);
+      if (t === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+      if (t === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1]; }
+      if (t === 'VP8X') return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+    }
+    if (b[0] === 0xff && b[1] === 0xd8) {
+      let o = 2, orient = 1;
+      while (o < n - 9) {
+        if (b[o] !== 0xff) { o++; continue; }
+        const m = b[o + 1], len = b.readUInt16BE(o + 2);
+        if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return [b.readUInt16BE(o + 7), b.readUInt16BE(o + 5)];
+        o += 2 + len;
+      }
+    }
+  } catch (e) {}
+  return null;
+}
 const list = fs.readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort(nat);
 const out = [];
 for (const dir of list) {
   const files = fs.readdirSync(path.join(root, dir));
   // slides = photos + videos (anything called voice.* is NOT a slide)
-  const imgs = files.filter(f => !/^voice\./i.test(f) && /\.(jpe?g|png|webp|avif|mp4|webm)$/i.test(f)).sort(slideOrder);
+  const imgs = files.filter(f => !/^voice\./i.test(f) && MEDIA.test(f)).sort(slideOrder);
   // voiceover = voice.mp3 (or voice.wav / voice.m4a); mp3 wins if there are several
   const rank = f => ['mp3', 'wav', 'm4a'].indexOf(f.split('.').pop().toLowerCase());
   const voice = files.filter(f => /^voice\.(mp3|wav|m4a)$/i.test(f)).sort((a, b) => rank(a) - rank(b))[0];
+  files.filter(f => UNSUPPORTED.test(f)).forEach(f => warn.push(`${dir}/${f}  -> browser cannot show this format; convert to JPG/PNG/WebP`));
+  imgs.forEach(f => {
+    const full = path.join(root, dir, f), mb = fs.statSync(full).size / 1048576;
+    if (/\.(mp4|webm|m4v|mov|ogv)$/i.test(f)) { if (mb > 150) warn.push(`${dir}/${f}  -> video ${mb.toFixed(0)} MB, very big (may stutter) - compress to ~1080p`); return; }
+    const d = dims(full);
+    if (d && Math.max(d[0], d[1]) < 1280) warn.push(`${dir}/${f}  -> low resolution ${d[0]}x${d[1]} (will look soft on a big LED screen)`);
+    if (mb > 12) warn.push(`${dir}/${f}  -> ${mb.toFixed(0)} MB photo, loads slowly; resize to ~3000px wide`);
+  });
   if (!imgs.length) continue;
   const info = {};
   const ip = path.join(root, dir, 'info.txt');
@@ -33,3 +68,4 @@ const nVid = out.reduce((s, m) => s + m.imgs.filter(isVid).length, 0);
 const nAll = out.reduce((s, m) => s + m.imgs.length, 0);
 const nVoice = out.filter(m => m.voice).length;
 console.log(`Done: ${out.length} milestones, ${nAll - nVid} photos, ${nVid} videos, ${nVoice} voiceovers.`);
+if (warn.length) { console.log('\nWARNINGS (' + warn.length + '):'); warn.forEach(w => console.log('  ! ' + w)); }

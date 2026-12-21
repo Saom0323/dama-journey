@@ -19,7 +19,7 @@ let pts=[], lens=[], nodes=[];
 let curVideo=null;
 let roadW=80;
 let voice=null, voiceHold=false, videoOn=false;
-const isVideo = u => /\.(mp4|webm)$/i.test(u);
+const isVideo = u => /\.(mp4|webm|m4v|mov|ogv)$/i.test(u);
 
 /* pause-aware, cancellable, frame-accurate wait */
 function wait(ms, tk, onTick){
@@ -110,7 +110,7 @@ const EN_NAMES=['Our Academic Interior','First Day at School','Teachers’ Train
 function buildNodes(){
   const box=$('#nodes');
   MILESTONES.forEach((m,i)=>{
-    const b=document.createElement('button'); b.className='node'; b.innerHTML=`<svg class="gem" viewBox="0 0 24 24"><path d="M12 1l3 7 7 1-5 5 1.5 8L12 18l-6.5 4L7 14 2 9l7-1z" fill="url(#gGold)" stroke="#b97a10" stroke-width="1" stroke-linejoin="round"/></svg><span class="lab"><b>${EN_NAMES[i]||m.short}</b></span>`;
+    const b=document.createElement('button'); b.className='node'; b.innerHTML=`<svg class="gem" viewBox="0 0 24 24"><path d="M12 1l3 7 7 1-5 5 1.5 8L12 18l-6.5 4L7 14 2 9l7-1z" fill="url(#gGold)" stroke="#b97a10" stroke-width="1" stroke-linejoin="round"/></svg><span class="lab"><b>${m.short}</b></span>`;
     b.onclick=()=>{ initAudio(); play(i); }; box.appendChild(b); nodes.push(b);
   });
 }
@@ -240,6 +240,13 @@ const ready=(src,ms=4000)=>Promise.race([preload(src),new Promise(r=>setTimeout(
 function setHud(i){
   const m=MILESTONES[i]; {const t=i<0?'Darul Arqam':m.title; const e=$('#hudTitle'); e.textContent=t; e.dataset.t=t; e.classList.toggle('long',t.length>24);}
 }
+/* size every photo to fill the screen (any resolution, up to 4K/8K LED) but never blow a small photo up past 2.4x (stays sharp) */
+function fitImg(im){
+  const nw=im.naturalWidth, nh=im.naturalHeight; if(!nw||!nh) return;
+  const fr=im.closest('.frame'); const aw=(fr?fr.clientWidth:innerWidth)*.96-40, ah=(fr?fr.clientHeight:innerHeight)-40;
+  const sc=Math.min(aw/nw, ah/nh, 2.4); im.style.width=Math.round(nw*sc)+'px'; im.style.height=Math.round(nh*sc)+'px';
+}
+addEventListener('resize',()=>document.querySelectorAll('.slide .card img').forEach(fitImg));
 function addSlide(i,k){
   const slides=$('#slides'), old=[...slides.children];
   const src=MILESTONES[i].imgs[k], vid=isVideo(src);
@@ -259,7 +266,7 @@ function addSlide(i,k){
   }
   s.innerHTML=`<div class="frame"><div class="card k${(i+k)%4}"><img src="${src}" alt="${MILESTONES[i].title}"></div></div>`;
   slides.appendChild(s);
-  const im=s.querySelector('.card img'); im.complete ? show() : (im.onload=im.onerror=show);
+  const im=s.querySelector('.card img'); const go=()=>{fitImg(im);show()}; im.complete ? go() : (im.onload=im.onerror=go);
   return null;
 }
 /* ---- per-milestone voiceover (events/<folder>/voice.mp3) ---- */

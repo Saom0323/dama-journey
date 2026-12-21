@@ -496,3 +496,8 @@ body.paused .slide .frame{animation-play-state:paused}
 body.gl3d[data-view=map] #gl,body.gl3d[data-view=scene] #gl{opacity:1}
 body.gl3d #story{display:none!important}
 body.gl3d[data-view=scene] #scene::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#0000 55%,#0a235044 100%);z-index:0;pointer-events:none}
+
+/* photos: sized by JS fitImg() for any screen (no fixed 1700px cap); high-quality scaling */
+.slide .card img{max-width:none!important;max-height:none!important;image-rendering:auto;image-orientation:from-image}
+.slide .card video{max-width:min(96vw,3400px);max-height:calc(100dvh - var(--pt) - var(--pb) - 24px)}
+@media(min-width:2200px){.slide .card{border-width:10px;border-radius:24px}}

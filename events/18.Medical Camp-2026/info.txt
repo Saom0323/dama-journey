@@ -1,0 +1,3 @@
+title: Medical Camp 2026
+short: Medical Camp 2026
+tag: 2026
