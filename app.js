@@ -435,11 +435,12 @@ function makeNasheedPlayer(){
   fileAudio.load();                                                /* buffer the 1st nasheed NOW (page load) so it starts instantly on click */
 }
 makeNasheedPlayer();
+/* keep the nasheed steady: if it stalls or gets paused by the browser, nudge it back */
+fileAudio.addEventListener('pause',()=>{ setTimeout(()=>{ if(audioStarted&&fileAudio.paused&&!fileAudio.ended&&!muted&&!document.hidden) fileAudio.play().catch(()=>{}); },400); });
 function initAudio(){
   if(!audioStarted){
     audioStarted=true;
     const p=fileAudio.play(); if(p&&p.catch) p.catch(()=>{});      /* first thing on the click: start the music */
-    setTimeout(()=>{ try{ ac=new (window.AudioContext||window.webkitAudioContext)(); master=ac.createGain(); master.gain.value=muted?0:.5*duck; master.connect(ac.destination); }catch(e){ ac=null; } },0);
     return;
   }
   if(ac&&ac.state==='suspended') ac.resume();
@@ -485,10 +486,10 @@ function tone(f,t0,dur,vol,type='sine',att=.4){
   g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(vol,t0+att); g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
   o.connect(g); g.connect(bus||master); o.start(t0); o.stop(t0+dur+.05);
 }
-function chime(big){ if(!ac)return; const t=ac.currentTime; (big?[587,740,880,1175]:[440,587,740]).forEach((f,i)=>tone(f,t+i*.09,1,.07,'sine',.01)); }
-function sparkle(){ if(!ac)return; const t=ac.currentTime; [1047,1319,1568,2093,2637].forEach((f,i)=>tone(f,t+i*.055,.9,.045,'sine',.005)); }
-function tick(){ if(!ac)return; tone(880+Math.random()*200,ac.currentTime,.35,.03,'sine',.01); }
-function fanfare(){ if(!ac)return; const t=ac.currentTime; [587,740,880,1175,1480].forEach((f,i)=>tone(f,t+i*.14,1.4,.09,'triangle',.02)); }
+function chime(big){}   /* sound effects are OFF: only the nasheeds (and voice/video) are heard */
+function sparkle(){}   /* sound effects are OFF: only the nasheeds (and voice/video) are heard */
+function tick(){}   /* sound effects are OFF: only the nasheeds (and voice/video) are heard */
+function fanfare(){}   /* sound effects are OFF: only the nasheeds (and voice/video) are heard */
 
 /* ============ init ============ */
 buildNodes(); layout(); floaters($('#flStart'),8); floaters($('#flFin'),10); buildScene(); setHud(-1); avIdx=0; setAvatar(0);

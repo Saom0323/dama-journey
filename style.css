@@ -504,3 +504,20 @@ body.gl3d[data-view=scene] #scene::before{content:"";position:absolute;inset:0;b
 
 .fin-card .thanks{max-width:44ch;margin:.4em auto;line-height:1.6;font-size:clamp(15px,1.5vw,24px)}
 .fin-card .thanks-bn{margin:.2em 0 1em;font-weight:700;color:#ffd98a;font-size:clamp(15px,1.5vw,24px)}
+
+/* finale: two-line thank-you speech */
+.fin-card{max-width:min(92vw,1100px)}
+.fin-card .ty-h{font-size:clamp(44px,8vw,120px);letter-spacing:.02em;background:linear-gradient(180deg,#fff6d6,#ffd36b 55%,#e9a92c);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 6px 0 #0a2350) drop-shadow(0 0 24px #ffd36b66);animation:tyIn 1.2s cubic-bezier(.2,.9,.3,1.1) both}
+.ty-orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 18px;color:#ffd36b;animation:tyFade 1s .5s both}
+.ty-orn i{display:block;width:clamp(60px,12vw,200px);height:2px;background:linear-gradient(90deg,transparent,#ffd36b,transparent)}
+.fin-card .ty-line{color:#eaf3ff;font-size:clamp(17px,2.3vw,38px);line-height:1.5;margin:0 auto;max-width:none;font-weight:600;text-shadow:0 2px 10px #0a2350cc}
+.fin-card .ty-line.l1{animation:tyFade 1.2s 1s both}
+.fin-card .ty-line.l2{animation:tyFade 1.2s 2.3s both}
+.fin-card .ty-bn{color:#ffd98a;font-size:clamp(18px,2.2vw,34px);font-weight:700;margin:16px 0 28px;animation:tyFade 1.2s 3.5s both}
+@keyframes tyIn{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes tyFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.fin-card .ty-line{white-space:nowrap;font-size:clamp(14px,2.4vw,38px)}
+.fin-card .logo-ring{width:clamp(110px,18vh,190px);height:clamp(110px,18vh,190px);margin:0 auto 8px}
+.fin-card .ty-bn{margin:10px 0 18px}
+@media(max-width:640px){.fin-card .ty-line{white-space:normal}}
